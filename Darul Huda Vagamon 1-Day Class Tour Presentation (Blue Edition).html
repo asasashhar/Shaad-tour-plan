@@ -1,0 +1,2614 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHU → Vagamon '26 | 1-Day Class Tour Presentation</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Geometric UI Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F8F7F4',
+            primary: '#13294B',       /* Deep Highland Navy Blue (replaces Green) */
+            primaryHover: '#1B3A6B',
+            primaryMid: '#255496',    /* Alpine Mid Blue */
+            mist: '#DCE8F7',          /* Misty Sky Blue (replaces Sage) */
+            amberAccent: '#D97706',   /* Warm Amber Gold */
+            charcoal: '#18181B',
+            slateMuted: '#52525B',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F7F4;
+      color: #18181B;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Classroom Projector Mode Overrides */
+    body.projector-mode {
+      font-size: 112%;
+    }
+    body.projector-mode p,
+    body.projector-mode td,
+    body.projector-mode li {
+      color: #18181B !important;
+    }
+
+    /* Clean Print / PDF Handout Layout */
+    @media print {
+      header,
+      .no-print,
+      #projector-controls,
+      #toast-box,
+      #lightbox-modal {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+      }
+      section {
+        break-inside: avoid-page;
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#F8F7F4] text-[#18181B] selection:bg-[#13294B] selection:text-white overflow-x-hidden">
+
+  <!-- Fixed Top Reading / Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 no-print bg-transparent pointer-events-none">
+    <div
+      id="scroll-progress-bar"
+      class="h-full bg-gradient-to-r from-[#13294B] via-[#255496] to-[#D97706] origin-left"
+      style="width: 0%;"
+    ></div>
+  </div>
+
+  <!-- =========================================================================
+       SECTION 1: STICKY HEADER & NAVIGATION
+       ========================================================================= -->
+  <header class="sticky top-0 z-40 bg-[#F8F7F4]/92 backdrop-blur-md border-b border-[#E5E7EB] no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Mark -->
+      <button
+        type="button"
+        onclick="scrollToSection('hero')"
+        class="flex items-center gap-2.5 text-left group shrink-0"
+      >
+        <div class="w-9 h-9 rounded-lg bg-[#13294B] text-white flex items-center justify-center shadow-sm group-hover:bg-[#1B3A6B] transition">
+          <i data-lucide="mountain" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-tight text-[#13294B] leading-none">
+            DHU → VAGAMON '26
+          </div>
+          <div class="text-[11px] font-medium text-[#52525B] mt-0.5 hidden sm:block">
+            1-Day Zero-Hotel Tour Blueprint
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Quick Jump Links -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1">
+        <button data-nav="hero" onclick="scrollToSection('hero')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#13294B] text-white shadow-sm">Overview</button>
+        <button data-nav="places" onclick="scrollToSection('places')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Places</button>
+        <button data-nav="timeline" onclick="scrollToSection('timeline')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Timeline</button>
+        <button data-nav="tickets" onclick="scrollToSection('tickets')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Tickets</button>
+        <button data-nav="optional" onclick="scrollToSection('optional')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Optional Rides</button>
+        <button data-nav="budget" onclick="scrollToSection('budget')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Budget</button>
+        <button data-nav="buses" onclick="scrollToSection('buses')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Buses</button>
+        <button data-nav="logistics" onclick="scrollToSection('logistics')" class="nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60">Logistics</button>
+      </nav>
+
+      <!-- Right Controls: Projector Mode + Mobile Menu -->
+      <div class="flex items-center gap-2">
+        <button
+          id="projector-toggle-btn"
+          type="button"
+          onclick="toggleProjectorMode()"
+          title="High-contrast classroom projection mode with keyboard slide controls"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]"
+        >
+          <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+          <span id="projector-toggle-label" class="hidden sm:inline">Projector Mode</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          onclick="toggleMobileNav()"
+          aria-label="Toggle Navigation Menu"
+          class="lg:hidden p-2 rounded-lg bg-white border border-[#E5E7EB] text-[#18181B]"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white border-b border-[#E5E7EB]">
+      <div class="px-4 py-3 grid grid-cols-2 gap-2">
+        <button onclick="scrollToSection('hero')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Overview</button>
+        <button onclick="scrollToSection('strategy')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Strategy</button>
+        <button onclick="scrollToSection('places')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Places (8)</button>
+        <button onclick="scrollToSection('timeline')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Timeline</button>
+        <button onclick="scrollToSection('tickets')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Tickets</button>
+        <button onclick="scrollToSection('optional')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Optional Rides</button>
+        <button onclick="scrollToSection('budget')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Budget</button>
+        <button onclick="scrollToSection('buses')" class="px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Buses</button>
+        <button onclick="scrollToSection('logistics')" class="col-span-2 px-3 py-2.5 rounded-lg text-left text-xs font-semibold bg-[#F8F7F4] text-[#18181B] hover:bg-[#DCE8F7]">Logistics &amp; Packing</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SECTION 1 (CONT.): CINEMATIC PARALLAX HERO
+       ========================================================================= -->
+  <section id="hero" class="relative min-h-[88vh] flex items-center overflow-hidden bg-[#13294B]">
+    <!-- Parallax Background Image -->
+    <div id="hero-parallax-bg" class="absolute inset-0 z-0 will-change-transform">
+      <img
+        src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85"
+        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1800&q=85';"
+        alt="Rolling hills of Vagamon, Kerala"
+        class="w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0B1930]/82 via-[#13294B]/76 to-[#0B1930]/92"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full">
+      <div class="max-w-4xl">
+        <!-- Eyebrow Badge -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-[#DCE8F7] text-xs font-semibold tracking-wider uppercase mb-6">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#FBBF24]"></i>
+          DARUL HUDA ISLAMIC UNIVERSITY, CHEMMAD • OFFICIAL CLASS TOUR PLAN
+        </div>
+
+        <!-- Editorial Headline -->
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.08] mb-6">
+          Vagamon in One <span class="italic text-[#DCE8F7]">Unforgettable</span> Day.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-base sm:text-xl text-white/85 leading-relaxed max-w-2xl mb-8">
+          A tightly engineered, zero-hotel, overnight-to-overnight hill-station expedition for
+          <strong class="text-white font-semibold">29 Students &amp; 3 Teachers (32 Total)</strong>—designed
+          for maximum scenic coverage at the lowest per-student budget.
+        </p>
+
+        <!-- Hero CTAs -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-12">
+          <button
+            type="button"
+            onclick="scrollToSection('strategy')"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-[#13294B] font-bold text-sm shadow-lg hover:bg-[#DCE8F7] transition"
+          >
+            Explore the Full Plan
+            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+          </button>
+          <button
+            type="button"
+            onclick="scrollToSection('budget')"
+            class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#D97706] text-white font-bold text-sm shadow-lg hover:bg-[#B45309] transition"
+          >
+            <i data-lucide="wallet" class="w-4 h-4"></i>
+            Jump to Budget Calculator
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Animated KPI Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white/10 backdrop-blur-md border border-white/18 rounded-2xl p-5 text-white">
+          <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center mb-3 text-[#DCE8F7]">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div class="font-serif text-2xl font-bold tabular-nums tracking-tight">32 Travelers</div>
+          <div class="text-xs sm:text-sm text-white/80 mt-1">29 Students + 3 Teachers</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/18 rounded-2xl p-5 text-white">
+          <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center mb-3 text-[#DCE8F7]">
+            <i data-lucide="moon" class="w-5 h-5"></i>
+          </div>
+          <div class="font-serif text-2xl font-bold tabular-nums tracking-tight">1 Full Day</div>
+          <div class="text-xs sm:text-sm text-white/80 mt-1">Zero Hotel • Non-Stop Overnight Run</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/18 rounded-2xl p-5 text-white">
+          <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center mb-3 text-[#DCE8F7]">
+            <i data-lucide="compass" class="w-5 h-5"></i>
+          </div>
+          <div class="font-serif text-2xl font-bold tabular-nums tracking-tight">8 Nearby Spots</div>
+          <div class="text-xs sm:text-sm text-white/80 mt-1">Compact Core Circuit • Zero Backtracking</div>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-md border border-white/18 rounded-2xl p-5 text-white">
+          <div class="w-9 h-9 rounded-lg bg-white/15 flex items-center justify-center mb-3 text-[#DCE8F7]">
+            <i data-lucide="indian-rupee" class="w-5 h-5"></i>
+          </div>
+          <div class="font-serif text-2xl font-bold tabular-nums tracking-tight">₹1,055 – ₹1,465</div>
+          <div class="text-xs sm:text-sm text-white/80 mt-1">Estimated Per Person / Student</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 2: TRIP STRATEGY SNAPSHOT (WHY THIS PLAN WORKS)
+       ========================================================================= -->
+  <section id="strategy" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-12 reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+        Trip Architecture
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-3">
+        Why This Zero-Hotel Plan Works
+      </h2>
+      <p class="text-base text-[#52525B] leading-relaxed">
+        Every mile, prayer stop, and ticket gate is engineered to maximize highland exploration
+        while eliminating unnecessary room rentals, highway delays, and off-road jeep surcharges.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="reveal bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-sm hover:border-[#13294B]/40 transition">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-[#DCE8F7]/80 text-[#13294B] flex items-center justify-center">
+            <i data-lucide="navigation" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-[#13294B] bg-[#F8F7F4] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+            01 • Corridor
+          </span>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Route &amp; Distance</h3>
+        <p class="text-sm sm:text-base text-[#52525B] leading-relaxed">
+          Chemmad (Malappuram) → Thrissur → Erattupetta → Vagamon (~220–240 km one way; ~6.5–7.5 hrs
+          overnight drive; ~550 km round trip).
+        </p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-sm hover:border-[#13294B]/40 transition">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-[#DCE8F7]/80 text-[#13294B] flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-[#13294B] bg-[#F8F7F4] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+            02 • 35–40% Cost Cut
+          </span>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Zero-Hotel &amp; Non-Stop Rule</h3>
+        <p class="text-sm sm:text-base text-[#52525B] leading-relaxed">
+          No hotel booking, no overnight highway tea/restroom halt, and no pre-booked morning
+          freshen-up rooms—cutting costs by 35–40% while shifting departure to 10:45 PM so arrival
+          aligns naturally with dawn and Fajr.
+        </p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-sm hover:border-[#13294B]/40 transition">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-[#DCE8F7]/80 text-[#13294B] flex items-center justify-center">
+            <i data-lucide="map-pin" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-[#13294B] bg-[#F8F7F4] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+            03 • Zero Backtracking
+          </span>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">All Places Are Near Each Other</h3>
+        <p class="text-sm sm:text-base text-[#52525B] leading-relaxed">
+          Every destination sits within Vagamon's tight core sightseeing belt
+          (Kolahalamedu–Vedikuzhi–Kurisumala–Thangalpara). Off-road 4x4 jeep zones (Uluppuni,
+          Marmala) are intentionally excluded to avoid ₹8,000+ in extra jeep costs and 3+ hours of
+          travel delay.
+        </p>
+      </div>
+
+      <div class="reveal bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-7 shadow-sm hover:border-[#13294B]/40 transition">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-11 h-11 rounded-xl bg-[#DCE8F7]/80 text-[#13294B] flex items-center justify-center">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <span class="text-xs font-bold text-[#13294B] bg-[#F8F7F4] border border-[#E5E7EB] px-2.5 py-1 rounded-full">
+            04 • Built-In Worship Stops
+          </span>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Prayer-Aligned Schedule</h3>
+        <p class="text-sm sm:text-base text-[#52525B] leading-relaxed">
+          Built-in stops aligned with Fajr (~5:15 AM), Dhuhr (~12:20 PM), and Asr (~3:40 PM) at
+          local masjids including Muhaideen Juma Masjid (Elappara Road, Vagamon).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 3: INTERACTIVE DESTINATIONS GALLERY (8 CORE SPOTS)
+       ========================================================================= -->
+  <section id="places" class="py-16 sm:py-24 bg-white border-y border-[#E5E7EB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+            Compact Core Sightseeing Circuit
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-2">
+            8 Nearby Destinations — Photo Dossier
+          </h2>
+          <p class="text-sm sm:text-base text-[#52525B]">
+            Browse real Vagamon photographs via each card's slider or click any photo for
+            full-screen classroom projection Lightbox view.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="inline-flex p-1 rounded-xl bg-[#F8F7F4] border border-[#E5E7EB] self-start">
+          <button data-filter="all" onclick="setSpotFilter('all')" class="spot-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#13294B] text-white shadow-sm">
+            All 8 Spots
+          </button>
+          <button data-filter="free" onclick="setSpotFilter('free')" class="spot-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]">
+            Free Entry (4)
+          </button>
+          <button data-filter="ticketed" onclick="setSpotFilter('ticketed')" class="spot-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]">
+            Ticketed (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Destinations Grid (Hydrated by JS) -->
+      <div id="destinations-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 4: ANIMATED MINUTE-BY-MINUTE 1-DAY ITINERARY TIMELINE
+       ========================================================================= -->
+  <section id="timeline" class="py-16 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+        Minute-by-Minute Master Schedule
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-3">
+        27-Hour Non-Stop Expedition Timeline
+      </h2>
+      <p class="text-sm sm:text-base text-[#52525B]">
+        From Night 0 boarding at Chemmad to safe Day 2 campus drop-off—engineered around dawn
+        arrival, prayer windows, and daylight ghat descent.
+      </p>
+    </div>
+
+    <!-- Scroll-Driven Vertical Timeline Container -->
+    <div id="timeline-container" class="relative pl-8 sm:pl-12">
+      <!-- Static Track -->
+      <div class="absolute left-3.5 sm:left-5 top-2 bottom-2 w-0.5 bg-[#E5E7EB]"></div>
+      <!-- Animated Blue Route Progress Line -->
+      <div
+        id="timeline-progress-line"
+        class="absolute left-3.5 sm:left-5 top-2 w-0.5 bg-[#13294B] transition-all duration-150"
+        style="height: 0%;"
+      ></div>
+
+      <div id="timeline-list" class="space-y-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 5: COMPLETE ENTRY TICKETS & PARKING MATRIX
+       ========================================================================= -->
+  <section id="tickets" class="py-16 sm:py-24 bg-white border-y border-[#E5E7EB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+          Mandatory Gate Fees
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-2">
+          Entry Tickets &amp; Tourist Bus Parking Matrix
+        </h2>
+        <p class="text-sm sm:text-base text-[#52525B]">
+          Half of our 8 destinations are completely free. All mandatory gate entries and bus
+          parking charges are covered inside the common tour fund.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Free Spots Card -->
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 reveal">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-xl font-bold text-[#13294B]">Free Spots (4)</h3>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#DCE8F7] text-[#13294B]">
+              ₹0 Entry
+            </span>
+          </div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-[#E5E7EB]">
+              <span class="font-medium text-[#18181B]">Karikadu View Point</span>
+              <span class="text-xs font-semibold text-[#13294B] tabular-nums shrink-0">₹0</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-[#E5E7EB]">
+              <span class="font-medium text-[#18181B]">Thangalpara</span>
+              <span class="text-xs font-semibold text-[#13294B] tabular-nums shrink-0">₹0 + base parking</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 py-2 border-b border-[#E5E7EB]">
+              <span class="font-medium text-[#18181B]">Kurishumala &amp; Ashram/Church</span>
+              <span class="text-xs font-semibold text-[#13294B] tabular-nums shrink-0">₹0</span>
+            </li>
+            <li class="flex items-center justify-between gap-3 py-2">
+              <span class="font-medium text-[#18181B]">Vagamon View Point</span>
+              <span class="text-xs font-semibold text-[#13294B] tabular-nums shrink-0">₹0</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Ticketed Spots Table -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-sm reveal">
+          <div class="px-6 py-4 bg-[#13294B] text-white flex items-center justify-between">
+            <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+              <i data-lucide="ticket" class="w-5 h-5 text-[#DCE8F7]"></i>
+              Ticketed Spots (4) — 32 Travelers Breakdown
+            </h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-[#F8F7F4] border-b border-[#E5E7EB] text-xs uppercase tracking-wider text-[#52525B]">
+                  <th class="py-3.5 px-5 font-semibold">Destination</th>
+                  <th class="py-3.5 px-5 font-semibold">Rate / Adult</th>
+                  <th class="py-3.5 px-5 font-semibold text-right">Total (32 Pax)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E7EB]">
+                <tr class="hover:bg-[#F8F7F4]/60 transition">
+                  <td class="py-3.5 px-5 font-semibold text-[#18181B]">Vagamon Meadows</td>
+                  <td class="py-3.5 px-5 text-[#52525B] tabular-nums">₹25 / adult</td>
+                  <td class="py-3.5 px-5 font-bold text-[#13294B] text-right tabular-nums">₹800</td>
+                </tr>
+                <tr class="hover:bg-[#F8F7F4]/60 transition">
+                  <td class="py-3.5 px-5 font-semibold text-[#18181B]">Vagamon Meadows Lake</td>
+                  <td class="py-3.5 px-5 text-[#52525B] tabular-nums">₹10 / adult</td>
+                  <td class="py-3.5 px-5 font-bold text-[#13294B] text-right tabular-nums">₹320</td>
+                </tr>
+                <tr class="hover:bg-[#F8F7F4]/60 transition">
+                  <td class="py-3.5 px-5 font-semibold text-[#18181B]">Pine Forest / Pine Valley</td>
+                  <td class="py-3.5 px-5 text-[#52525B] tabular-nums">₹10 – ₹30 / adult</td>
+                  <td class="py-3.5 px-5 font-bold text-[#13294B] text-right tabular-nums">₹320 – ₹960</td>
+                </tr>
+                <tr class="hover:bg-[#F8F7F4]/60 transition">
+                  <td class="py-3.5 px-5 font-semibold text-[#18181B]">Vagamon Adventure Park (Entry Only)</td>
+                  <td class="py-3.5 px-5 text-[#52525B] tabular-nums">₹25 – ₹30 / adult</td>
+                  <td class="py-3.5 px-5 font-bold text-[#13294B] text-right tabular-nums">₹800 – ₹960</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="rounded-xl bg-[#F8F7F4] border border-[#E5E7EB] p-5 reveal">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Mandatory Tickets Subtotal</div>
+          <div class="font-serif text-2xl font-bold text-[#18181B] mt-1 tabular-nums">
+            ₹70 – ₹95 <span class="text-sm font-sans font-normal text-[#52525B]">/ person</span>
+          </div>
+          <div class="text-xs font-medium text-[#13294B] mt-1 tabular-nums">₹2,240 – ₹3,040 total (32 travelers)</div>
+        </div>
+
+        <div class="rounded-xl bg-[#F8F7F4] border border-[#E5E7EB] p-5 reveal">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52525B]">Tourist Bus Parking (All Lots)</div>
+          <div class="font-serif text-2xl font-bold text-[#18181B] mt-1 tabular-nums">
+            ₹300 – ₹600 <span class="text-sm font-sans font-normal text-[#52525B]">total</span>
+          </div>
+          <div class="text-xs font-medium text-[#52525B] mt-1">Covers Thangalpara, Meadows, Pine &amp; Adventure lots</div>
+        </div>
+
+        <div class="rounded-xl bg-[#13294B] text-white p-5 shadow-sm reveal">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#DCE8F7]">Combined Mandatory Tickets + Parking</div>
+          <div class="font-serif text-2xl font-bold mt-1 tabular-nums">₹2,540 – ₹3,640</div>
+          <div class="text-xs font-medium text-[#DCE8F7] mt-1 tabular-nums">~₹80 – ₹115 / person (Budgeted safely up to ₹4,500)</div>
+        </div>
+      </div>
+
+      <!-- Ticket Gate Pro-Tips Banner -->
+      <div class="rounded-2xl bg-[#DCE8F7]/65 border border-[#13294B]/20 p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-4 reveal">
+        <div class="w-10 h-10 rounded-xl bg-[#13294B] text-white flex items-center justify-center shrink-0">
+          <i data-lucide="info" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h4 class="font-bold text-sm sm:text-base text-[#13294B] mb-1.5">
+            Ticket Gate Pro-Tips (Save 15–20 Minutes Per Stop)
+          </h4>
+          <ul class="text-xs sm:text-sm text-[#18181B] space-y-1.5 list-disc pl-4">
+            <li>Send <strong>ONLY 1 Cash &amp; Ticket Lead</strong> to buy a single 32-person receipt at each gate while the rest of the class queues directly at the entry.</li>
+            <li>Carry <strong>Darul Huda ID cards / official tour letter</strong> for possible private ride group discounts.</li>
+            <li>Carry <strong>₹3,500 – ₹4,000 in ₹50 / ₹100 cash notes</strong> (hilltop UPI networks frequently drop).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 6: OPTIONAL PAID ACTIVITIES + PERSONAL ADD-ON CALCULATOR
+       ========================================================================= -->
+  <section id="optional" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-[#FFFBEB] border border-[#F59E0B]/40 p-6 sm:p-10 shadow-sm reveal">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-[#F59E0B]/30">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-[#D97706] text-white px-3 py-1 rounded-full mb-3">
+            <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+            Pay-Your-Own Add-Ons
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mb-2">
+            Optional Paid Activities
+          </h2>
+          <p class="text-sm sm:text-base font-semibold text-[#92400E]">
+            Not Included in Common Tour Fund — Interested Students Pay Individually at Counter.
+          </p>
+        </div>
+
+        <!-- Live Personal Add-On Summary -->
+        <div class="bg-white rounded-2xl border border-[#D97706]/35 p-5 shadow-sm min-w-[260px]">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#52525B]">
+            Your Personal Optional Add-On
+          </div>
+          <div id="optional-total-display" class="font-serif text-3xl font-bold text-[#D97706] mt-1 tabular-nums">
+            ₹250
+          </div>
+          <div id="optional-count-display" class="text-xs text-[#52525B] mt-1.5 tabular-nums">
+            1 activity selected • Bring in cash
+          </div>
+          <button
+            id="clear-optional-btn"
+            type="button"
+            onclick="clearOptionalSelection()"
+            class="mt-2.5 text-xs font-semibold text-[#92400E] hover:underline"
+          >
+            Clear selection
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Optional Rides Grid -->
+      <div id="optional-activities-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 7: INTERACTIVE MASTER BUDGET & COST-SPLIT CALCULATOR
+       ========================================================================= -->
+  <section id="budget" class="py-16 sm:py-24 bg-white border-y border-[#E5E7EB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+          Transparent Financial Blueprint
+        </span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-2">
+          Interactive Master Budget &amp; Cost-Split Calculator
+        </h2>
+        <p class="text-sm sm:text-base text-[#52525B]">
+          Toggle between equal 32-way splitting or students sponsoring our 3 accompanying
+          teachers, and compare optimistic vs. conservative safe estimates live.
+        </p>
+      </div>
+
+      <!-- Interactive Controls + Live Result Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+        <div class="lg:col-span-7 bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 flex flex-col justify-between gap-6">
+          <!-- Toggle 1: Split Mode -->
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-[#52525B] block mb-2.5">
+              1. Choose Cost-Split Mode
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="split-btn-32" type="button" onclick="setSplitMode('32')" class="p-3.5 rounded-xl text-left border-2 transition bg-[#13294B] text-white border-[#13294B] shadow-sm">
+                <div class="text-xs font-bold">32-Way Equal Split</div>
+                <div class="split-sub text-[11px] mt-0.5 tabular-nums text-[#DCE8F7]">
+                  Students + Teachers • ₹1,055 – ₹1,330 / person
+                </div>
+              </button>
+
+              <button id="split-btn-29" type="button" onclick="setSplitMode('29')" class="p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]/40">
+                <div class="text-xs font-bold">29 Students Cover 3 Teachers</div>
+                <div class="split-sub text-[11px] mt-0.5 tabular-nums text-[#52525B]">
+                  Teachers Free • ₹1,165 – ₹1,465 / student
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Toggle 2: Estimate Tier -->
+          <div>
+            <label class="text-xs font-bold uppercase tracking-wider text-[#52525B] block mb-2.5">
+              2. Select Estimate Tier
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button id="tier-btn-low" type="button" onclick="setEstimateTier('low')" class="p-3.5 rounded-xl text-left border-2 transition bg-[#DCE8F7] text-[#13294B] border-[#13294B]">
+                <div class="text-xs font-bold">Optimistic / Low Estimate</div>
+                <div class="text-[11px] mt-0.5 text-[#52525B] tabular-nums">
+                  Grand Total: ₹33,700 (Mid-week bus + lean meals)
+                </div>
+              </button>
+
+              <button id="tier-btn-high" type="button" onclick="setEstimateTier('high')" class="p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#D97706]/40">
+                <div class="text-xs font-bold">Safe / High Estimate</div>
+                <div class="text-[11px] mt-0.5 text-[#52525B] tabular-nums">
+                  Grand Total: ₹42,500 (Peak bus + full buffer)
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Live Result Card -->
+        <div class="lg:col-span-5 bg-[#13294B] text-white rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-md">
+          <div>
+            <div id="budget-split-label" class="text-xs font-semibold uppercase tracking-widest text-[#DCE8F7]">
+              Per Person (32-Way Equal Split)
+            </div>
+            <div id="budget-per-person-display" class="font-serif text-5xl sm:text-6xl font-bold mt-2 tracking-tight tabular-nums">
+              ₹1,055
+            </div>
+            <div class="text-xs sm:text-sm text-[#DCE8F7] mt-2 tabular-nums">
+              <span id="budget-tier-label">Optimistic Tier</span> • Grand Total:
+              <strong id="budget-grand-total-display" class="text-white">₹33,700</strong>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/15">
+            <div class="flex items-center justify-between text-xs text-[#DCE8F7] mb-1">
+              <span>Base Fee + Selected Optional Rides</span>
+              <span id="budget-optional-addon" class="tabular-nums">+₹250</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm font-semibold text-white">Personal All-In Total</span>
+              <span id="budget-all-in-display" class="font-serif text-2xl font-bold text-[#FBBF24] tabular-nums">
+                ₹1,305
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Horizontal Stacked Bar Chart (% Share) -->
+      <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-5 sm:p-6 mb-8">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="allocation-title" class="text-sm font-bold text-[#18181B]">
+            Budget Allocation Share (₹33,700 Low)
+          </h3>
+          <span class="text-xs font-medium text-[#52525B] tabular-nums">100% Allocated</span>
+        </div>
+        <div id="allocation-bar" class="w-full h-5 rounded-full overflow-hidden flex bg-[#E5E7EB]"></div>
+        <div id="allocation-legend" class="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4"></div>
+      </div>
+
+      <!-- Complete Line-Item Table -->
+      <div class="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#F8F7F4] border-b border-[#E5E7EB] text-xs uppercase tracking-wider text-[#52525B]">
+                <th class="py-4 px-5 font-semibold">Expense Category</th>
+                <th class="py-4 px-5 font-semibold text-right">Total (32 People)</th>
+                <th id="budget-col-header" class="py-4 px-5 font-semibold text-right">Per Person (÷32)</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body" class="divide-y divide-[#E5E7EB]"></tbody>
+            <tfoot>
+              <tr class="bg-[#13294B] text-white font-bold">
+                <td class="py-4 px-5 font-serif text-base">Grand Total (Zero-Hotel 1-Day Tour)</td>
+                <td class="py-4 px-5 text-right tabular-nums whitespace-nowrap">₹33,700 – ₹42,500</td>
+                <td id="budget-table-footer-per" class="py-4 px-5 text-right tabular-nums whitespace-nowrap text-[#FBBF24]">
+                  ₹1,055 – ₹1,330 / person
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 8: 6 VETTED LOCAL TOURIST BUS OPERATORS
+       ========================================================================= -->
+  <section id="buses" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mb-10 reveal">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+        Chemmad / Malappuram Belt
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-2">
+        6 Vetted Local Tourist Bus Operators
+      </h2>
+      <p class="text-sm sm:text-base text-[#52525B]">
+        Request competing flat-rate written quotes from these nearby operators to eliminate
+        dead-mileage charges and secure a 34/35-seater Non-AC pushback coach.
+      </p>
+    </div>
+
+    <div id="bus-operators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8"></div>
+
+    <!-- Bus Negotiation Playbook Callout Box -->
+    <div class="rounded-2xl bg-[#13294B] text-white p-6 sm:p-8 shadow-md reveal">
+      <div class="flex items-center gap-2.5 mb-4">
+        <i data-lucide="shield-check" class="w-6 h-6 text-[#FBBF24]"></i>
+        <h3 class="font-serif text-2xl font-bold">Bus Negotiation Playbook</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-[#DCE8F7]">
+        <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+          <strong class="text-white block mb-1">1. Choose 34- or 35-Seater Non-AC Pushback</strong>
+          Cheaper by <strong>15–25%</strong> than AC coaches and mechanically ideal for steep Vagamon hairpin bends.
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+          <strong class="text-white block mb-1">2. Lock a Flat All-Inclusive Written Quote</strong>
+          Never accept per-km surprises (standard Malappuram base is ~₹6,500/day + ₹20–₹32/extra km +
+          ₹2,000–₹2,500 ghat charge + ₹500–₹800 driver batta). Lock one flat figure covering ~550 km,
+          tolls, ghat charges, and batta.
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+          <strong class="text-white block mb-1">3. Require a Co-Driver / Cleaner</strong>
+          Request a dedicated co-driver or cleaner for safe overnight driving and hairpin spotter assistance.
+        </div>
+        <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+          <strong class="text-white block mb-1">4. Travel Mid-Week (Tue–Thu)</strong>
+          Booking Tuesday to Thursday cuts bus tariffs by <strong>15–30%</strong> and avoids weekend hill-station traffic jams.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 9: FOOD LOGISTICS, STUDENT ROLES & ZERO-HOTEL GROUND RULES
+       ========================================================================= -->
+  <section id="logistics" class="py-16 sm:py-24 bg-white border-t border-[#E5E7EB]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#13294B] bg-[#DCE8F7] px-3 py-1 rounded-full">
+            Operations &amp; Ground Rules
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#18181B] mt-3 mb-2">
+            Food Logistics, Team Roles &amp; Packing Checklist
+          </h2>
+          <p class="text-sm sm:text-base text-[#52525B]">
+            Smooth execution for 32 people relies on pre-ordered meals, 4 clearly assigned student
+            coordinators, and strict zero-hotel readiness.
+          </p>
+        </div>
+
+        <!-- Tab Switcher -->
+        <div class="inline-flex p-1 rounded-xl bg-[#F8F7F4] border border-[#E5E7EB] self-start">
+          <button data-ltab="food" onclick="setLogisticsTab('food')" class="ltab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#13294B] text-white shadow-sm">
+            <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+            Food System
+          </button>
+          <button data-ltab="roles" onclick="setLogisticsTab('roles')" class="ltab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]">
+            <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+            4 Team Roles
+          </button>
+          <button data-ltab="rules" onclick="setLogisticsTab('rules')" class="ltab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]">
+            <i data-lucide="backpack" class="w-3.5 h-3.5"></i>
+            Rules &amp; Packing
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: ZERO-DELAY FOOD SYSTEM -->
+      <div id="ltab-panel-food" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full">Night 0 • Campus</span>
+            <span class="text-xs font-bold text-[#92400E] tabular-nums">Campus Mess</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Dinner Before Boarding</h3>
+          <p class="text-sm text-[#52525B] leading-relaxed">Dinner finished on campus before 10:30 PM assembly so the bus runs non-stop overnight.</p>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full">Day 1 • 6:50 AM</span>
+            <span class="text-xs font-bold text-[#92400E] tabular-nums">~₹80 / head</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Pre-Ordered Fixed Breakfast</h3>
+          <p class="text-sm text-[#52525B] leading-relaxed">Pre-ordered fixed combo (Puttu/Kadala or Dosa + Tea) at Green Hill Restaurant, Vagamon.</p>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full">Day 1 • 11:45 AM</span>
+            <span class="text-xs font-bold text-[#92400E] tabular-nums">~₹120–₹140 / head</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Early Group Lunch</h3>
+          <p class="text-sm text-[#52525B] leading-relaxed">Pre-ordered Kerala Meals or Biryani at Hotel Chillies Restaurant (call by 10:30 AM to confirm 32 plates).</p>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full">Day 1 • 8:45 PM</span>
+            <span class="text-xs font-bold text-[#92400E] tabular-nums">~₹120 / head</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Return Highway Dinner</h3>
+          <p class="text-sm text-[#52525B] leading-relaxed">Pre-ordered near Angamaly/Thrissur (call 1 hour prior for 32 plates of porotta/fried rice + curry).</p>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full">Bus Supply • Saves ₹100–₹150/student</span>
+            <span class="text-xs font-bold text-[#92400E] tabular-nums">Carry from Chemmad</span>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-2">Water Cans &amp; Dry Snacks</h3>
+          <p class="text-sm text-[#52525B] leading-relaxed">Carry two 20-liter drinking water cans with hand pumps, reusable bottles, bananas, dates, and dry snacks from Chemmad.</p>
+        </div>
+      </div>
+
+      <!-- TAB 2: 4 STUDENT COORDINATOR ROLES -->
+      <div id="ltab-panel-roles" class="hidden grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#13294B] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#18181B]">1. 3 Squad Leaders</h3>
+            <div class="text-xs font-semibold text-[#13294B] mb-2">1 Leader per ~10 Students</div>
+            <p class="text-sm text-[#52525B] leading-relaxed">Run 30-second headcounts at every boarding stop instead of counting 1 to 32. Guarantees zero stragglers before the strict 5:15 PM descent.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#13294B] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="wallet" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#18181B]">2. Cash &amp; Ticket Lead</h3>
+            <div class="text-xs font-semibold text-[#13294B] mb-2">Single-Receipt Gate Manager</div>
+            <p class="text-sm text-[#52525B] leading-relaxed">Collects lump sum, handles bulk 32-person gate receipts at all 4 ticketed spots, and holds the ₹3,500–₹4,000 small cash envelope (₹50/₹100 notes).</p>
+          </div>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#13294B] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="droplets" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#18181B]">3. Food &amp; Water Lead</h3>
+            <div class="text-xs font-semibold text-[#13294B] mb-2">Zero-Delay Meal Coordinator</div>
+            <p class="text-sm text-[#52525B] leading-relaxed">Confirms pre-ordered breakfast, lunch, and highway dinner 1–2 hours ahead and manages the two 20-liter bus water cans with hand pumps.</p>
+          </div>
+        </div>
+
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6 flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#13294B] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#18181B]">4. First-Aid Lead</h3>
+            <div class="text-xs font-semibold text-[#13294B] mb-2">Ghat Road Wellness &amp; Safety</div>
+            <p class="text-sm text-[#52525B] leading-relaxed">Distributes motion-sickness tablets 30 mins before Erattupetta on BOTH climb and descent; carries ORS, bandages, pain/fever meds, and disposable sickness bags.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ZERO-HOTEL GROUND RULES & INTERACTIVE PACKING CHECKLIST -->
+      <div id="ltab-panel-rules" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-[#F8F7F4] rounded-2xl border border-[#E5E7EB] p-6">
+          <h3 class="font-serif text-xl font-bold text-[#18181B] mb-4 flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5 text-[#13294B]"></i>
+            Zero-Hotel Ground Rules
+          </h3>
+          <ul class="space-y-3.5 text-sm text-[#52525B]">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#13294B] mt-2 shrink-0"></span>
+              <span><strong class="text-[#18181B]">Board &ldquo;Day-Ready&rdquo;:</strong> Wear comfortable walking clothes &amp; grip-friendly shoes/sports shoes (no smooth slippers for pine needles).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#13294B] mt-2 shrink-0"></span>
+              <span><strong class="text-[#18181B]">Pre-Boarding Hydration Rule:</strong> Avoid heavy tea, coffee, or fizzy drinks right before the 10:45 PM boarding (zero overnight highway halt rule).</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#13294B] mt-2 shrink-0"></span>
+              <span><strong class="text-[#18181B]">Smart Restroom Strategy:</strong> Do NOT rely on roadside public toilets; use the morning masjid stop, confirmed pre-booked breakfast/lunch restaurants, and paid restrooms inside Meadows &amp; Pine Forest.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D97706] mt-2 shrink-0"></span>
+              <span><strong class="text-[#18181B]">Driver Safety Protocol:</strong> Strictly honor the 20-minute driver rest during the 5:15 AM Fajr stop before climbing the ghat road.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-[#E5E7EB] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-serif text-xl font-bold text-[#18181B] flex items-center gap-2">
+              <i data-lucide="backpack" class="w-5 h-5 text-[#13294B]"></i>
+              Student Packing Checklist
+            </h3>
+            <span id="packing-badge" class="text-xs font-bold text-[#13294B] bg-[#DCE8F7] px-2.5 py-1 rounded-full tabular-nums">
+              2 / 8 Ready
+            </span>
+          </div>
+
+          <div class="w-full h-2 bg-[#E5E7EB] rounded-full overflow-hidden mb-4">
+            <div id="packing-progress-bar" class="h-full bg-[#13294B] transition-all duration-300" style="width: 25%;"></div>
+          </div>
+
+          <div id="packing-checklist-container" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       SECTION 10: PRESENTATION FOOTER & QUICK PRINT / SHARE ACTIONS
+       ========================================================================= -->
+  <footer class="bg-[#13294B] text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="font-serif text-xl font-bold tracking-tight">
+          Darul Huda Islamic University, Chemmad
+        </div>
+        <p class="text-xs sm:text-sm text-[#DCE8F7] mt-1">
+          Prepared for Darul Huda Islamic University, Chemmad • 29 Students + 3 Teachers •
+          Vagamon 1-Day Zero-Hotel Tour
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 no-print">
+        <button
+          type="button"
+          onclick="copyWhatsAppSummary()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-[#13294B] font-bold text-xs sm:text-sm shadow hover:bg-[#DCE8F7] transition"
+        >
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          Copy WhatsApp Summary
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D97706] text-white font-bold text-xs sm:text-sm shadow hover:bg-[#B45309] transition"
+        >
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          Print / Save as PDF
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       CLASSROOM PROJECTOR MODE FLOATING SLIDE NAVIGATOR
+       ========================================================================= -->
+  <div
+    id="projector-controls"
+    class="hidden fixed bottom-5 right-5 z-40 bg-[#18181B]/95 backdrop-blur-md text-white px-3 py-2 rounded-2xl shadow-xl border border-white/15 flex items-center gap-2"
+  >
+    <button
+      id="slide-prev-btn"
+      type="button"
+      onclick="jumpSlide(-1)"
+      aria-label="Previous Section"
+      class="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 transition"
+    >
+      <i data-lucide="chevron-left" class="w-4 h-4"></i>
+    </button>
+
+    <div class="px-2 text-center min-w-[110px]">
+      <div id="slide-counter" class="text-[10px] uppercase tracking-wider text-white/60">
+        Slide 1 / 9
+      </div>
+      <div id="slide-label" class="text-xs font-bold text-[#FBBF24]">
+        Overview
+      </div>
+    </div>
+
+    <button
+      id="slide-next-btn"
+      type="button"
+      onclick="jumpSlide(1)"
+      aria-label="Next Section"
+      class="p-2 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-35 transition"
+    >
+      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       NON-BLOCKING TOAST NOTIFICATION
+       ========================================================================= -->
+  <div
+    id="toast-box"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#18181B] text-white px-5 py-3 rounded-xl shadow-2xl border border-white/15 text-xs sm:text-sm font-semibold flex items-center gap-2.5 no-print"
+  >
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-[#60A5FA] shrink-0"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- =========================================================================
+       FULL-SCREEN PHOTO LIGHTBOX MODAL
+       ========================================================================= -->
+  <div
+    id="lightbox-modal"
+    onclick="closeLightbox()"
+    class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-sm flex flex-col items-center justify-center p-4 sm:p-8"
+  >
+    <div class="w-full max-w-5xl flex items-center justify-between text-white mb-4" onclick="event.stopPropagation()">
+      <div>
+        <h3 id="lightbox-title" class="font-serif text-lg sm:text-2xl font-semibold"></h3>
+        <p id="lightbox-meta" class="text-xs sm:text-sm text-white/75 tabular-nums"></p>
+      </div>
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        aria-label="Close Lightbox"
+        class="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="relative w-full max-w-5xl flex items-center justify-center" onclick="event.stopPropagation()">
+      <button
+        type="button"
+        onclick="stepLightbox(-1)"
+        aria-label="Previous Image"
+        class="absolute left-2 sm:left-4 z-10 p-3 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/20 transition"
+      >
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <div class="w-full max-h-[72vh] flex items-center justify-center overflow-hidden rounded-xl bg-black/40">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[72vh] max-w-full object-contain rounded-xl"
+        />
+      </div>
+
+      <button
+        type="button"
+        onclick="stepLightbox(1)"
+        aria-label="Next Image"
+        class="absolute right-2 sm:right-4 z-10 p-3 rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/20 transition"
+      >
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <p id="lightbox-caption" class="mt-4 text-center text-sm sm:text-base text-white/90 max-w-2xl" onclick="event.stopPropagation()"></p>
+  </div>
+
+  <!-- =========================================================================
+       COMPLETE INTERACTIVE APPLICATION LOGIC
+       ========================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. DATA SPECIFICATIONS (VERBATIM CONTENT)
+    // -------------------------------------------------------------------------
+    const NAV_SECTIONS = [
+      { id: 'hero', label: 'Overview' },
+      { id: 'strategy', label: 'Strategy' },
+      { id: 'places', label: 'Places' },
+      { id: 'timeline', label: 'Timeline' },
+      { id: 'tickets', label: 'Tickets' },
+      { id: 'optional', label: 'Optional Rides' },
+      { id: 'budget', label: 'Budget' },
+      { id: 'buses', label: 'Buses' },
+      { id: 'logistics', label: 'Logistics' },
+    ];
+
+    const DESTINATIONS = [
+      {
+        id: 'karikadu',
+        stopNumber: 'Stop #01',
+        name: 'Karikadu View Point',
+        category: 'free',
+        feeLabel: 'FREE',
+        timeWindow: '6:15 AM – 6:35 AM',
+        locationNote: 'SH14 Erattupetta–Vagamon Climb • Zero Detour',
+        description:
+          'Directly along the SH14 Erattupetta–Vagamon climb (zero detour). Open 24 hours. Best for sunrise (~6:30 AM), cool mist, and first stretching break.',
+        groupTip:
+          'Keep students strictly behind the roadside safety parapet along the ghat curve; ideal 20-minute golden-hour stretch after the overnight bus ride.',
+        wikiQueries: ['Vagamon via Pullikkanam', 'Vagamon'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Misty sunrise over the Western Ghats valley along SH14',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Layered mountain ridges emerging through dawn cloud cover',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Cool morning fog rolling across the highland slopes',
+          },
+        ],
+      },
+      {
+        id: 'thangalpara',
+        stopNumber: 'Stop #02',
+        name: 'Thangalpara',
+        category: 'free',
+        feeLabel: 'FREE (Nominal Bus Parking)',
+        timeWindow: '8:00 AM – 8:45 AM',
+        locationNote: 'Thangalpara Hilltop • Sufi Dargah & Giant Boulder',
+        description:
+          'Scenic rocky hilltop housing the Sufi dargah of Sheikh Fariduddin and a giant spherical boulder overlooking the valley. Visit early before the exposed rock heats up; carry water.',
+        groupTip:
+          'Visit right after breakfast while the rock surface is cool. Maintain respectful silence near the dargah premises and watch footing near the cliff edge.',
+        wikiQueries: ['Thangalpara at Vagamon', 'Thangalpara'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Elevated rocky mountain ridge with panoramic valley sweep',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Highland stone formations overlooking deep green valleys',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Clear morning visibility from the upper plateau',
+          },
+        ],
+      },
+      {
+        id: 'kurishumala',
+        stopNumber: 'Stop #03',
+        name: 'Kurishumala, Church & Cistercian Abbey (Ashram)',
+        category: 'free',
+        feeLabel: 'FREE',
+        timeWindow: '8:45 AM – 9:30 AM',
+        locationNote: 'Kurishumala Hill • Church (8 AM–5 PM) & Abbey (6 AM–6 PM)',
+        description:
+          'Tree-studded mountain viewpoint, hillside church (8 AM – 5 PM), and peaceful Trappist monastery (6 AM – 6 PM). Keep voices low and dress modestly near the ashram grounds.',
+        groupTip:
+          'A serene cultural and architectural stop. Remind all 32 travelers to keep phones silent and voices low around the Cistercian Abbey grounds.',
+        wikiQueries: ['Vagamon Kurisumala', 'Kurisumala'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Tranquil wooded mountain trails surrounding Kurishumala',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Peaceful hillside greenery and misty morning light',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Tree-studded highland slopes with sweeping horizon views',
+          },
+        ],
+      },
+      {
+        id: 'meadows',
+        stopNumber: 'Stop #04',
+        name: 'Vagamon Meadows (Mottakunnu)',
+        category: 'ticketed',
+        feeLabel: '₹25 / Adult',
+        timeWindow: '9:45 AM – 11:00 AM',
+        locationNote: 'Kolahalamedu • Open 9:00 AM – 6:00 PM',
+        description:
+          "Open 9:00 AM – 6:00 PM. Vagamon's signature rolling green grasslands—ideal morning light for full 32-person class photos. (Phone photos free; ₹50 DSLR camera fee).",
+        groupTip:
+          'Arrive shortly after opening for crisp sunlight and uncrowded slopes. Best location for the official 32-member Darul Huda class group portrait.',
+        wikiQueries: ['Vagamon Hills', 'Vagamon meadows'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Rolling emerald grasslands bathed in crisp morning light',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Soft undulating hills ideal for full-class group photographs',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Lush green carpet stretching across the Vagamon meadows',
+          },
+        ],
+      },
+      {
+        id: 'lake',
+        stopNumber: 'Stop #05',
+        name: 'Vagamon Meadows Lake',
+        category: 'ticketed',
+        feeLabel: '₹10 / Adult',
+        timeWindow: '11:00 AM – 11:30 AM',
+        locationNote: 'Adjacent to Meadows • Kolahalamedu',
+        description:
+          'Located right beside the meadows in Kolahalamedu. Calm waterside break before lunch; optional boating available separately.',
+        groupTip:
+          'Walk straight over from Mottakunnu with zero bus transfer. Great 30-minute cool-down by the water before heading to town for lunch and Dhuhr.',
+        wikiQueries: ['Vagamon lake', 'Vagamon'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Still highland waters reflecting surrounding green hills',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Serene lakeside promenade for a relaxed pre-lunch pause',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Calm mountain lake with optional pedal and row boating',
+          },
+        ],
+      },
+      {
+        id: 'pine-forest',
+        stopNumber: 'Stop #06',
+        name: 'Pine Forest, Pine Valley & Lower Pine Forest',
+        category: 'ticketed',
+        feeLabel: '₹10 – ₹30 / Adult',
+        timeWindow: '1:15 PM – 3:00 PM',
+        locationNote: 'Vedikuzhi • Pine Valley closes 5 PM; Main Pine 10 AM–6 PM',
+        description:
+          'Shaded towering conifer trails in Vedikuzhi during peak afternoon warmth (Pine Valley closes 5:00 PM; main Pine Forest 10 AM – 6 PM). Park the bus once and walk all three sections in one loop. Wear grip-friendly shoes for pine needles.',
+        groupTip:
+          'Timed deliberately for peak afternoon sun—the dense pine canopy keeps temperatures cool. Dry pine needles are slippery, so sports shoes are mandatory.',
+        wikiQueries: ['Vagamon Pine Valley', 'Vagamon pine forest'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Towering shaded pine canopy shielding the afternoon trails',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Sunbeams filtering through dense conifer rows in Vedikuzhi',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1542273917363-3b1817f69a2d?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Walking loop linking Pine Forest, Pine Valley & Lower Pine',
+          },
+        ],
+      },
+      {
+        id: 'adventure-park',
+        stopNumber: 'Stop #07',
+        name: 'Vagamon Adventure Park',
+        category: 'ticketed',
+        feeLabel: '₹25 – ₹30 / Adult',
+        timeWindow: '3:15 PM – 4:15 PM',
+        locationNote: 'Vedikuzhi (Beside Pine Belt) • Open 9:00 AM – 5:30 PM',
+        description:
+          'Open 9:00 AM – 5:30 PM in Vedikuzhi right beside the pine belt. High-energy finale featuring optional pay-your-own thrill rides and the Glass Bridge.',
+        groupTip:
+          'Entry ticket is covered by the common fund. Students opting for the Glass Bridge or Zipline should queue immediately at 3:15 PM to stay on schedule.',
+        wikiQueries: ['Vagamon glass bridge', 'Vagamon'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1533692328991-08159ff19fca?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1533692328991-08159ff19fca?auto=format&fit=crop&w=1200&q=80',
+            caption: 'High-altitude adventure zone overlooking steep Vagamon valleys',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Thrill rides, sky cycling, and cantilevered valley vistas',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Open hilltop park beside the Vedikuzhi pine belt',
+          },
+        ],
+      },
+      {
+        id: 'vagamon-viewpoint',
+        stopNumber: 'Stop #08',
+        name: 'Vagamon View Point',
+        category: 'free',
+        feeLabel: 'FREE',
+        timeWindow: '4:15 PM – 4:45 PM',
+        locationNote: 'Near Vagamon Town • Pre-Descent Finale',
+        description:
+          'Convenient hillside lookout near town for late-afternoon valley fog, Asr prayer break, and hot evening tea before the strict 5:15 PM descent.',
+        groupTip:
+          'Grab hot chai and local snacks here while Squad Leaders run the final pre-boarding check ahead of the 5:15 PM strict ghat departure.',
+        wikiQueries: ['Vagamon', 'Vagamon Hills'],
+        photos: [
+          {
+            url: 'https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1464278533981-50106e6176b1?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Late-afternoon mist drifting across the highland ridges',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Golden evening sky before the descent toward Erattupetta',
+          },
+          {
+            url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
+            fallbackUrl: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80',
+            caption: 'Panoramic farewell view of the Vagamon hills',
+          },
+        ],
+      },
+    ];
+
+    const TIMELINE_STOPS = [
+      {
+        dayLabel: 'Night 0',
+        time: '10:30 PM',
+        title: 'Campus Assembly & Strict 10:45 PM Departure',
+        phase: 'Night Transit',
+        details:
+          'Assemble at Darul Huda Islamic University, Chemmad (dinner finished on campus; mandatory restroom check before boarding). Strict departure at 10:45 PM for a non-stop overnight run.',
+        highlight: 'Strict 10:45 PM Rollout • Zero Overnight Halts',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '5:15 AM – 5:45 AM',
+        title: 'Fajr Prayer, Freshen-Up & Mandatory Driver Rest',
+        phase: 'Prayer & Fuel',
+        details:
+          'Erattupetta stop (or Muhaideen Juma Masjid, Elappara Road, Vagamon by 6:00 AM) — Fajr prayer (~5:15 AM), wudu, quick face wash, and a mandatory 20-minute breather for the driver before tackling the steep ghat hairpins.',
+        highlight: 'Mandatory 20-Min Driver Rest + Motion-Sickness Meds',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '6:15 AM – 6:35 AM',
+        title: 'Karikadu View Point (Sunrise & Mist)',
+        phase: 'Sightseeing',
+        details: 'Karikadu View Point — Sunrise & misty valley photos on SH14 (zero detour). Crisp dawn air and first stretching break.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '6:50 AM – 7:45 AM',
+        title: 'Pre-Ordered Fixed Breakfast in Vagamon Town',
+        phase: 'Meal Stop',
+        details: 'Pre-ordered fixed breakfast in Vagamon Town (e.g., Green Hill Restaurant — Puttu & Kadala or Dosa + Tea). Batched restaurant washroom rotation.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '8:00 AM – 9:30 AM',
+        title: 'Thangalpara & Kurishumala / Ashram Morning Circuit',
+        phase: 'Sightseeing',
+        details: 'Thangalpara & Kurishumala / Ashram morning hill circuit while air is cool and exposed rocks have not heated up.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '9:45 AM – 11:30 AM',
+        title: 'Vagamon Meadows & Meadows Lake',
+        phase: 'Sightseeing',
+        details: 'Vagamon Meadows (opens 9:00 AM) & Vagamon Meadows Lake — prime group photo session in ideal morning light.',
+        highlight: 'Official 32-Member Class Photo Session',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '11:45 AM – 1:00 PM',
+        title: 'Early Pre-Ordered Lunch & Dhuhr Prayer',
+        phase: 'Meal Stop',
+        details: 'Early pre-ordered lunch at a large-group town restaurant (e.g., Hotel Chillies Restaurant — Kerala Meals or Biryani) + Dhuhr prayer (~12:20 PM) at Muhaideen Juma Masjid.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '1:15 PM – 3:00 PM',
+        title: 'Shaded Pine Forest Walking Loop',
+        phase: 'Sightseeing',
+        details: 'Shaded walking loop through Pine Forest, Pine Valley & Lower Pine Forest. Park once and cover all three sections during peak afternoon warmth.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '3:15 PM – 4:45 PM',
+        title: 'Adventure Park, View Point, Asr Prayer & Tea',
+        phase: 'Sightseeing',
+        details: 'Vagamon Adventure Park (optional rides), Vagamon View Point, Asr prayer (~3:40 PM), and hot evening tea/snacks.',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '5:15 PM (STRICT)',
+        title: 'Final 3-Squad Headcount & Ghat Descent',
+        phase: 'Strict Deadline',
+        details: 'Final 3-squad headcount & depart Vagamon so the bus clears the Erattupetta hairpin bends before darkness and thick fog.',
+        highlight: 'Non-Negotiable Cutoff for Ghat Road Safety',
+      },
+      {
+        dayLabel: 'Day 1',
+        time: '8:45 PM – 9:30 PM',
+        title: 'Pre-Ordered Highway Dinner Stop',
+        phase: 'Meal Stop',
+        details: 'Single pre-ordered highway dinner stop near Angamaly/Thrissur (called 1 hour ahead for 32 portions of porotta/fried rice + curry).',
+      },
+      {
+        dayLabel: 'Day 2',
+        time: '12:45 AM – 1:30 AM',
+        title: 'Safe Arrival at Darul Huda Campus, Chemmad',
+        phase: 'Night Transit',
+        details: 'Safe arrival and drop-off at Darul Huda Islamic University, Chemmad. Tour concludes with zero hotel nights spent.',
+      },
+    ];
+
+    const OPTIONAL_ACTIVITIES = [
+      {
+        id: 'glass-bridge',
+        name: 'Vagamon Glass Bridge',
+        location: 'Inside Adventure Park',
+        priceLabel: '₹250 / person',
+        calcPrice: 250,
+        statusBadge:
+          "Set to reopen around Dec 23, 2026 after strengthening works and passing NIT Kozhikode's 4-tonne load test (max 15 people allowed at a time). Confirm live opening with DTPC Idukki a day before travel.",
+      },
+      {
+        id: 'thrill-ride',
+        name: 'Zipline / Giant Swing / Sky Cycling / Rocket Ejector',
+        location: 'Adventure Park',
+        priceLabel: '₹250 – ₹450 per ride (avg ₹350)',
+        calcPrice: 350,
+        note: 'Calculator uses ₹350 average per single thrill ride.',
+      },
+      {
+        id: 'bungee-rope',
+        name: 'Bungee Trampoline / High Rope Course',
+        location: 'Adventure Park',
+        priceLabel: '₹200 – ₹300 per ride',
+        calcPrice: 250,
+        note: 'Calculator uses ₹250 midpoint.',
+      },
+      {
+        id: 'combo-3',
+        name: 'Adventure Activity Combo (3 Rides)',
+        location: 'Adventure Park',
+        priceLabel: '₹599 (3 Rides)',
+        calcPrice: 599,
+        note: 'Note: ₹25–₹30 park entry ticket charged separately (already covered in common fund).',
+        exclusiveGroup: 'combo',
+      },
+      {
+        id: 'combo-4',
+        name: 'Adventure Activity Combo (4 Rides)',
+        location: 'Adventure Park',
+        priceLabel: '₹799 (4 Rides)',
+        calcPrice: 799,
+        note: 'Note: ₹25–₹30 park entry ticket charged separately (already covered in common fund).',
+        exclusiveGroup: 'combo',
+      },
+      {
+        id: 'boating',
+        name: 'Pedal / Row Boating',
+        location: 'Vagamon Lake',
+        priceLabel: '~₹50 / person (~₹200 per boat)',
+        calcPrice: 50,
+        note: 'Pauses during heavy rain.',
+      },
+      {
+        id: 'camera-dslr',
+        name: 'Dedicated Camera Fee (DSLR Photo / Video)',
+        location: 'Meadows / Lake',
+        priceLabel: '₹50 (DSLR Photo) / ₹100 (Video Camera)',
+        calcPrice: 50,
+        note: 'Mobile phone photography is FREE. Calculator adds ₹50 DSLR fee.',
+      },
+    ];
+
+    const BUDGET_ITEMS = [
+      {
+        label: '35-Seater Non-AC Tourist Bus',
+        sub: 'Flat ~550 km package, ghat charges, tolls & driver batta',
+        low: 17000,
+        high: 21000,
+        color: '#13294B',
+      },
+      {
+        label: 'Hotel / Morning Freshen-Up Rooms',
+        sub: 'Zero-hotel strategy — 100% Saved',
+        low: 0,
+        high: 0,
+        color: '#94A3B8',
+      },
+      {
+        label: 'Food & Water',
+        sub: '1 Breakfast, 1 Lunch, 1 Return Dinner + Tea/Snacks',
+        low: 11500,
+        high: 14500,
+        color: '#D97706',
+      },
+      {
+        label: 'Core Entry Tickets & Bus Parking (Budgeted)',
+        sub: 'All 4 ticketed spots + parking across lots',
+        low: 3200,
+        high: 4500,
+        color: '#255496',
+      },
+      {
+        label: 'Emergency & First-Aid Buffer',
+        sub: 'Motion-sickness meds, ORS, contingencies',
+        low: 2000,
+        high: 2500,
+        color: '#64748B',
+      },
+    ];
+
+    const BUS_OPERATORS = [
+      {
+        name: 'Kenzy Holidays Tourist Bus Transportation',
+        location: 'Chelari / Kodakkad (near Chemmad)',
+        hours: 'Open daily 8:30 AM – 9:30 PM',
+        whyQuote: 'Minimal dead-mileage charges due to campus proximity.',
+      },
+      {
+        name: 'Comfort Holidays',
+        location: 'Venniyour / Kodakkallu (near Tirurangadi)',
+        hours: 'Listed 24 Hours',
+        whyQuote: 'Very close for in-person student package negotiation.',
+      },
+      {
+        name: 'AFRAD Tours & Travels',
+        location: 'Up Hill, Malappuram',
+        established: 'Est. 2005',
+        hours: 'Mon–Sat 9:00 AM – 5:00 PM',
+        whyQuote: 'Known for punctual group bus services.',
+      },
+      {
+        name: 'Aradhana Tours & Travels',
+        location: 'Puthur, Kottakkal',
+        hours: 'Listed 24 Hours',
+        whyQuote: 'Short drive from Chemmad; request Non-AC 34/35-seater college tour tariff.',
+      },
+      {
+        name: 'Prestige Tourist Service',
+        location: 'Edarikode, Kottakkal',
+        hours: 'Listed 24 Hours',
+        whyQuote: 'Along Tirur–Edarikode road; ideal for competitive off-peak rate comparison.',
+      },
+      {
+        name: 'LALLAS Tours & Travels',
+        location: 'Down Hill, Malappuram',
+        hours: 'Listed 24 Hours',
+        whyQuote: 'Serves Malappuram/Vengara/Manjeri belt for multi-point hill-station trips.',
+      },
+    ];
+
+    const PACKING_CHECKLIST = [
+      { id: 'p1', label: 'Board "Day-Ready" in comfortable walking clothes', category: 'Apparel' },
+      { id: 'p2', label: 'Grip-friendly sports/walking shoes (NO smooth slippers for pine needles)', category: 'Footwear' },
+      { id: 'p3', label: 'Light jacket or hoodie (chilly 6:00 AM Vagamon air)', category: 'Apparel' },
+      { id: 'p4', label: 'Wet wipes, toothbrush/paste, face wash & small hand towel', category: 'Freshen-Up' },
+      { id: 'p5', label: 'Reusable personal water bottle (refill from bus 20L cans)', category: 'Hydration' },
+      { id: 'p6', label: 'Darul Huda Student ID card (for potential private ride group discounts)', category: 'Documents' },
+      { id: 'p7', label: 'Personal cash in ₹50/₹100 notes (for optional rides; hill UPI drops)', category: 'Finance' },
+      { id: 'p8', label: 'Power bank & fully charged phone (mobile photography is free)', category: 'Tech' },
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. APPLICATION STATE
+    // -------------------------------------------------------------------------
+    const state = {
+      projectorMode: false,
+      activeSection: 'hero',
+      spotFilter: 'all',
+      carouselIndices: {}, // destId -> current photo index
+      lightbox: { isOpen: false, destId: null, index: 0 },
+      selectedOptionals: ['glass-bridge'],
+      splitMode: '32',
+      estimateTier: 'low',
+      checkedPacking: ['p1', 'p2'],
+      toastTimer: null,
+    };
+
+    DESTINATIONS.forEach((d) => {
+      state.carouselIndices[d.id] = 0;
+    });
+
+    // -------------------------------------------------------------------------
+    // 3. UTILITIES: SAFE FALLBACK IMAGE, TOAST, SMOOTH NUMBER ANIMATION
+    // -------------------------------------------------------------------------
+    function getSvgFallback(label) {
+      const safe = (label || 'Vagamon').slice(0, 40).replace(/[<>&"]/g, '');
+      return `data:image/svg+xml;utf8,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#13294B"/><stop offset="100%" stop-color="#255496"/></linearGradient></defs><rect width="800" height="500" fill="url(#g)"/><text x="50%" y="50%" fill="#DCE8F7" font-family="sans-serif" font-size="22" text-anchor="middle" dy=".3em">${safe}</text></svg>`
+      )}`;
+    }
+
+    window.handleImgError = function (imgEl, fallbackUrl, altText) {
+      if (!imgEl.dataset.triedFallback && fallbackUrl && imgEl.src !== fallbackUrl) {
+        imgEl.dataset.triedFallback = '1';
+        imgEl.src = fallbackUrl;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = getSvgFallback(altText);
+      }
+    };
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function animateRupeeElement(el, targetVal, prefix = '₹') {
+      const currentText = (el.textContent || '0').replace(/[^0-9]/g, '');
+      const start = parseInt(currentText, 10) || 0;
+      if (start === targetVal) {
+        el.textContent = prefix + targetVal.toLocaleString('en-IN');
+        return;
+      }
+      const duration = 350;
+      const startTime = performance.now();
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const val = Math.round(start + (targetVal - start) * eased);
+        el.textContent = prefix + val.toLocaleString('en-IN');
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. NAVIGATION & PROJECTOR MODE
+    // -------------------------------------------------------------------------
+    window.scrollToSection = function (id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('mobile-nav-drawer').classList.add('hidden');
+      }
+    };
+
+    window.toggleMobileNav = function () {
+      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
+    };
+
+    window.toggleProjectorMode = function () {
+      state.projectorMode = !state.projectorMode;
+      document.body.classList.toggle('projector-mode', state.projectorMode);
+
+      const btn = document.getElementById('projector-toggle-btn');
+      const label = document.getElementById('projector-toggle-label');
+      const controls = document.getElementById('projector-controls');
+
+      if (state.projectorMode) {
+        btn.className =
+          'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition bg-[#D97706] text-white border-[#D97706] shadow-sm';
+        label.textContent = 'Projector: ON';
+        controls.classList.remove('hidden');
+        showToast('Projector Mode ON — Use Left/Right arrows to jump sections');
+      } else {
+        btn.className =
+          'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]';
+        label.textContent = 'Projector Mode';
+        controls.classList.add('hidden');
+        showToast('Projector Mode OFF');
+      }
+      updateProjectorIndicator();
+    };
+
+    window.jumpSlide = function (delta) {
+      const idx = Math.max(0, NAV_SECTIONS.findIndex((s) => s.id === state.activeSection));
+      const nextIdx = Math.min(NAV_SECTIONS.length - 1, Math.max(0, idx + delta));
+      scrollToSection(NAV_SECTIONS[nextIdx].id);
+    };
+
+    function updateProjectorIndicator() {
+      const idx = Math.max(0, NAV_SECTIONS.findIndex((s) => s.id === state.activeSection));
+      document.getElementById('slide-counter').textContent = `Slide ${idx + 1} / ${NAV_SECTIONS.length}`;
+      document.getElementById('slide-label').textContent = NAV_SECTIONS[idx]?.label || 'Overview';
+      document.getElementById('slide-prev-btn').disabled = idx === 0;
+      document.getElementById('slide-next-btn').disabled = idx === NAV_SECTIONS.length - 1;
+    }
+
+    function updateActiveNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        const navId = btn.dataset.nav;
+        const isActive =
+          state.activeSection === navId ||
+          (navId === 'hero' && state.activeSection === 'strategy');
+        if (isActive) {
+          btn.className =
+            'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#13294B] text-white shadow-sm';
+        } else {
+          btn.className =
+            'nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-[#52525B] hover:text-[#18181B] hover:bg-[#DCE8F7]/60';
+        }
+      });
+      updateProjectorIndicator();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. DESTINATIONS RENDERING + WIKIMEDIA COMMONS LIVE PHOTO FETCHER
+    // -------------------------------------------------------------------------
+    window.setSpotFilter = function (filter) {
+      state.spotFilter = filter;
+      document.querySelectorAll('.spot-filter-btn').forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.className = active
+          ? 'spot-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#13294B] text-white shadow-sm'
+          : 'spot-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]';
+      });
+      renderDestinations();
+    };
+
+    window.stepCarousel = function (destId, delta, event) {
+      if (event) event.stopPropagation();
+      const dest = DESTINATIONS.find((d) => d.id === destId);
+      if (!dest) return;
+      const len = dest.photos.length;
+      state.carouselIndices[destId] = (state.carouselIndices[destId] + delta + len) % len;
+      updateSingleDestinationCard(destId);
+    };
+
+    window.selectCarouselIndex = function (destId, idx) {
+      state.carouselIndices[destId] = idx;
+      updateSingleDestinationCard(destId);
+    };
+
+    function updateSingleDestinationCard(destId) {
+      const dest = DESTINATIONS.find((d) => d.id === destId);
+      const card = document.getElementById(`dest-card-${destId}`);
+      if (!dest || !card) return;
+
+      const idx = state.carouselIndices[destId] || 0;
+      const photo = dest.photos[idx] || dest.photos[0];
+
+      const img = card.querySelector('.dest-main-img');
+      const caption = card.querySelector('.dest-caption');
+      const counter = card.querySelector('.dest-counter');
+      const thumbs = card.querySelectorAll('.dest-thumb');
+
+      if (img) {
+        delete img.dataset.triedFallback;
+        img.src = photo.url;
+        img.alt = `${dest.name} — ${photo.caption}`;
+        img.onerror = () => handleImgError(img, photo.fallbackUrl, dest.name);
+      }
+      if (caption) caption.textContent = photo.caption;
+      if (counter) counter.textContent = `${idx + 1} / ${dest.photos.length}`;
+
+      thumbs.forEach((t, i) => {
+        t.className =
+          i === idx
+            ? 'dest-thumb relative w-12 h-8 rounded-md overflow-hidden shrink-0 border-2 border-[#13294B] ring-1 ring-[#13294B]/30 transition'
+            : 'dest-thumb relative w-12 h-8 rounded-md overflow-hidden shrink-0 border-2 border-transparent opacity-65 hover:opacity-100 transition';
+      });
+    }
+
+    function renderDestinations() {
+      const grid = document.getElementById('destinations-grid');
+      const list =
+        state.spotFilter === 'all'
+          ? DESTINATIONS
+          : DESTINATIONS.filter((d) => d.category === state.spotFilter);
+
+      grid.innerHTML = list
+        .map((dest) => {
+          const idx = state.carouselIndices[dest.id] || 0;
+          const current = dest.photos[idx] || dest.photos[0];
+          const feeClass =
+            dest.category === 'free'
+              ? 'bg-[#DCE8F7] text-[#13294B]'
+              : 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/30';
+
+          const thumbsHtml = dest.photos
+            .map(
+              (p, i) => `
+              <button
+                type="button"
+                onclick="selectCarouselIndex('${dest.id}', ${i})"
+                aria-label="Select photo ${i + 1} of ${dest.name}"
+                class="dest-thumb relative w-12 h-8 rounded-md overflow-hidden shrink-0 border-2 transition ${
+                  i === idx
+                    ? 'border-[#13294B] ring-1 ring-[#13294B]/30'
+                    : 'border-transparent opacity-65 hover:opacity-100'
+                }"
+              >
+                <img
+                  src="${p.url}"
+                  loading="lazy"
+                  alt="Thumbnail ${i + 1}"
+                  onerror="handleImgError(this, '${p.fallbackUrl}', '${dest.name.replace(/'/g, '')}')"
+                  class="w-full h-full object-cover"
+                />
+              </button>
+            `
+            )
+            .join('');
+
+          return `
+            <article id="dest-card-${dest.id}" class="bg-white rounded-2xl border border-[#E5E7EB] shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+              <div
+                class="relative aspect-[16/10] bg-[#13294B]/10 overflow-hidden group cursor-pointer"
+                onclick="openLightbox('${dest.id}')"
+              >
+                <img
+                  src="${current.url}"
+                  loading="lazy"
+                  alt="${dest.name} — ${current.caption}"
+                  onerror="handleImgError(this, '${current.fallbackUrl}', '${dest.name.replace(/'/g, '')}')"
+                  class="dest-main-img w-full h-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                />
+
+                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-[#13294B] text-white shadow-sm">
+                    ${dest.stopNumber}
+                  </span>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm ${feeClass}">
+                    ${dest.feeLabel}
+                  </span>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); openLightbox('${dest.id}')"
+                  aria-label="Zoom photos of ${dest.name}"
+                  class="absolute bottom-11 right-3 p-2 rounded-full bg-black/55 text-white opacity-90 group-hover:opacity-100 hover:bg-black/80 transition"
+                >
+                  <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                </button>
+
+                <button
+                  type="button"
+                  onclick="stepCarousel('${dest.id}', -1, event)"
+                  aria-label="Previous photo"
+                  class="absolute left-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 text-[#18181B] shadow hover:bg-white transition"
+                >
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="stepCarousel('${dest.id}', 1, event)"
+                  aria-label="Next photo"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 text-[#18181B] shadow hover:bg-white transition"
+                >
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+
+                <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent px-3.5 py-2.5 text-white">
+                  <p class="dest-caption text-xs leading-snug line-clamp-1 font-medium">${current.caption}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 px-4 py-2.5 bg-[#F8F7F4] border-b border-[#E5E7EB]">
+                <div class="flex items-center gap-1.5 flex-1 overflow-x-auto">
+                  ${thumbsHtml}
+                </div>
+                <span class="dest-counter text-[11px] font-medium text-[#52525B] tabular-nums shrink-0">
+                  ${idx + 1} / ${dest.photos.length}
+                </span>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col">
+                <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-[#13294B] mb-2">
+                  <span class="inline-flex items-center gap-1 bg-[#DCE8F7]/75 px-2.5 py-1 rounded-md tabular-nums">
+                    <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                    ${dest.timeWindow}
+                  </span>
+                </div>
+
+                <h3 class="font-serif text-xl font-bold text-[#18181B] leading-snug mb-1">${dest.name}</h3>
+                <p class="text-xs font-medium text-[#52525B] flex items-center gap-1 mb-3">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#13294B] shrink-0"></i>
+                  ${dest.locationNote}
+                </p>
+
+                <p class="text-sm text-[#52525B] leading-relaxed mb-4 flex-1">${dest.description}</p>
+
+                <div class="mt-auto pt-3 border-t border-[#E5E7EB]/80 bg-[#F8F7F4]/70 -mx-5 -mb-5 px-5 py-3">
+                  <p class="text-xs text-[#18181B] leading-relaxed">
+                    <span class="font-semibold text-[#13294B]">Group Tip: </span>${dest.groupTip}
+                  </p>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // Fetch live CC-licensed Vagamon photos from Wikimedia Commons API
+    async function hydrateWikimediaPhotos() {
+      for (const dest of DESTINATIONS) {
+        try {
+          const fetched = [];
+          const seen = new Set();
+
+          for (const query of dest.wikiQueries) {
+            if (fetched.length >= 3) break;
+            const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrlimit=6&gsrsearch=${encodeURIComponent(
+              query
+            )}&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`;
+
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const pages = data?.query?.pages;
+            if (!pages) continue;
+
+            for (const page of Object.values(pages)) {
+              if (fetched.length >= 3) break;
+              const info = page.imageinfo?.[0];
+              const imgUrl = info?.thumburl || info?.url;
+              if (!imgUrl) continue;
+
+              const lower = imgUrl.toLowerCase();
+              const valid =
+                (lower.includes('.jpg') || lower.includes('.jpeg') || lower.includes('.png') || lower.includes('.webp')) &&
+                !lower.includes('.svg') &&
+                !lower.includes('.pdf') &&
+                !lower.includes('map') &&
+                !lower.includes('logo');
+
+              if (!valid || seen.has(imgUrl)) continue;
+              seen.add(imgUrl);
+
+              const cleanCaption = (page.title || dest.name)
+                .replace(/^File:/i, '')
+                .replace(/\.[a-zA-Z0-9]+$/, '')
+                .replace(/_/g, ' ');
+
+              fetched.push({
+                url: imgUrl,
+                fallbackUrl: dest.photos[fetched.length % dest.photos.length].fallbackUrl,
+                caption: cleanCaption,
+                source: 'Wikimedia Commons',
+              });
+            }
+          }
+
+          if (fetched.length > 0) {
+            const combined = [
+              ...fetched.slice(0, 3),
+              ...dest.photos.slice(0, Math.max(1, 4 - fetched.length)),
+            ].slice(0, 4);
+            dest.photos = combined;
+            renderDestinations();
+          }
+        } catch {
+          // Retain curated fallback photos seamlessly
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. FULL-SCREEN LIGHTBOX MODAL
+    // -------------------------------------------------------------------------
+    window.openLightbox = function (destId) {
+      state.lightbox = {
+        isOpen: true,
+        destId,
+        index: state.carouselIndices[destId] || 0,
+      };
+      renderLightbox();
+      document.getElementById('lightbox-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function () {
+      state.lightbox.isOpen = false;
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    };
+
+    window.stepLightbox = function (delta) {
+      const dest = DESTINATIONS.find((d) => d.id === state.lightbox.destId);
+      if (!dest) return;
+      const len = dest.photos.length;
+      state.lightbox.index = (state.lightbox.index + delta + len) % len;
+      renderLightbox();
+    };
+
+    function renderLightbox() {
+      const dest = DESTINATIONS.find((d) => d.id === state.lightbox.destId);
+      if (!dest) return;
+      const photo = dest.photos[state.lightbox.index] || dest.photos[0];
+
+      document.getElementById('lightbox-title').textContent = dest.name;
+      document.getElementById('lightbox-meta').textContent = `Photo ${
+        state.lightbox.index + 1
+      } of ${dest.photos.length}${photo.source ? ' • Source: ' + photo.source : ''}`;
+      document.getElementById('lightbox-caption').textContent = photo.caption;
+
+      const img = document.getElementById('lightbox-img');
+      delete img.dataset.triedFallback;
+      img.src = photo.url;
+      img.alt = photo.caption;
+      img.onerror = () => handleImgError(img, photo.fallbackUrl, dest.name);
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TIMELINE RENDERING
+    // -------------------------------------------------------------------------
+    function renderTimeline() {
+      const list = document.getElementById('timeline-list');
+
+      const getPhaseClass = (phase) => {
+        switch (phase) {
+          case 'Night Transit':
+            return 'bg-[#18181B] text-white';
+          case 'Prayer & Fuel':
+            return 'bg-[#DCE8F7] text-[#13294B] border border-[#13294B]/20';
+          case 'Sightseeing':
+            return 'bg-[#13294B] text-white';
+          case 'Meal Stop':
+            return 'bg-[#FEF3C7] text-[#92400E] border border-[#D97706]/30';
+          case 'Strict Deadline':
+            return 'bg-[#D97706] text-white font-bold shadow-sm';
+        }
+      };
+
+      list.innerHTML = TIMELINE_STOPS.map((stop) => {
+        const isDeadline = stop.phase === 'Strict Deadline';
+        return `
+          <div class="relative reveal">
+            <div class="absolute -left-[25px] sm:-left-[35px] top-5 w-4 h-4 rounded-full border-2 border-white shadow-sm ${
+              isDeadline
+                ? 'bg-[#D97706] ring-4 ring-[#FEF3C7]'
+                : 'bg-[#13294B] ring-4 ring-[#DCE8F7]'
+            }"></div>
+
+            <div class="bg-white rounded-2xl border p-5 sm:p-6 shadow-sm transition ${
+              isDeadline ? 'border-[#D97706] bg-[#FFFBEB]/40' : 'border-[#E5E7EB]'
+            }">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#52525B] bg-[#F8F7F4] border border-[#E5E7EB] px-2 py-0.5 rounded">
+                    ${stop.dayLabel}
+                  </span>
+                  <span class="text-sm sm:text-base font-extrabold text-[#13294B] tabular-nums">
+                    ${stop.time}
+                  </span>
+                </div>
+                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full ${getPhaseClass(stop.phase)}">
+                  ${stop.phase}
+                </span>
+              </div>
+
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-[#18181B] mb-1.5">${stop.title}</h3>
+              <p class="text-sm text-[#52525B] leading-relaxed">${stop.details}</p>
+
+              ${
+                stop.highlight
+                  ? `<div class="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#92400E] bg-[#FEF3C7] px-3 py-1 rounded-lg">
+                      <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
+                      ${stop.highlight}
+                    </div>`
+                  : ''
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. OPTIONAL RIDES CALCULATOR
+    // -------------------------------------------------------------------------
+    function getOptionalTotal() {
+      return state.selectedOptionals.reduce((sum, id) => {
+        const found = OPTIONAL_ACTIVITIES.find((a) => a.id === id);
+        return sum + (found ? found.calcPrice : 0);
+      }, 0);
+    }
+
+    window.toggleOptional = function (id) {
+      const act = OPTIONAL_ACTIVITIES.find((a) => a.id === id);
+      if (!act) return;
+
+      if (state.selectedOptionals.includes(id)) {
+        state.selectedOptionals = state.selectedOptionals.filter((x) => x !== id);
+      } else {
+        if (act.exclusiveGroup) {
+          state.selectedOptionals = state.selectedOptionals.filter((x) => {
+            const existing = OPTIONAL_ACTIVITIES.find((a) => a.id === x);
+            return existing?.exclusiveGroup !== act.exclusiveGroup;
+          });
+        }
+        state.selectedOptionals.push(id);
+      }
+      renderOptionalActivities();
+      renderBudget();
+    };
+
+    window.clearOptionalSelection = function () {
+      state.selectedOptionals = [];
+      renderOptionalActivities();
+      renderBudget();
+    };
+
+    function renderOptionalActivities() {
+      const grid = document.getElementById('optional-activities-grid');
+      const total = getOptionalTotal();
+      const count = state.selectedOptionals.length;
+
+      animateRupeeElement(document.getElementById('optional-total-display'), total);
+      document.getElementById('optional-count-display').textContent = `${count} activity${
+        count === 1 ? '' : 'ies'
+      } selected • Bring in cash`;
+      document.getElementById('clear-optional-btn').classList.toggle('hidden', count === 0);
+
+      grid.innerHTML = OPTIONAL_ACTIVITIES.map((act) => {
+        const selected = state.selectedOptionals.includes(act.id);
+        return `
+          <button
+            type="button"
+            onclick="toggleOptional('${act.id}')"
+            class="text-left rounded-2xl p-5 border-2 transition flex flex-col justify-between ${
+              selected
+                ? 'bg-white border-[#D97706] shadow-md'
+                : 'bg-white/80 border-[#E5E7EB] hover:border-[#D97706]/50'
+            }"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 w-5 h-5 rounded flex items-center justify-center shrink-0 transition ${
+                    selected ? 'bg-[#D97706] text-white' : 'border-2 border-[#D4D4D8] bg-white'
+                  }">
+                    ${selected ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-base text-[#18181B] leading-snug">${act.name}</h3>
+                    <span class="text-xs font-medium text-[#52525B]">${act.location}</span>
+                  </div>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-[#92400E] bg-[#FEF3C7] px-2.5 py-1 rounded-lg tabular-nums shrink-0">
+                  ${act.priceLabel}
+                </span>
+              </div>
+
+              ${act.note ? `<p class="text-xs text-[#52525B] pl-8 mt-1">${act.note}</p>` : ''}
+
+              ${
+                act.statusBadge
+                  ? `<div class="mt-3 ml-8 p-3 rounded-xl bg-[#FEF3C7]/80 border border-[#F59E0B]/40 text-xs text-[#78350F] leading-relaxed">
+                      <span class="font-bold uppercase tracking-wider text-[10px] block mb-0.5 text-[#B45309]">Live Status Callout</span>
+                      ${act.statusBadge}
+                    </div>`
+                  : ''
+              }
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. MASTER BUDGET & COST-SPLIT CALCULATOR
+    // -------------------------------------------------------------------------
+    window.setSplitMode = function (mode) {
+      state.splitMode = mode;
+      const btn32 = document.getElementById('split-btn-32');
+      const btn29 = document.getElementById('split-btn-29');
+
+      if (mode === '32') {
+        btn32.className = 'p-3.5 rounded-xl text-left border-2 transition bg-[#13294B] text-white border-[#13294B] shadow-sm';
+        btn32.querySelector('.split-sub').className = 'split-sub text-[11px] mt-0.5 tabular-nums text-[#DCE8F7]';
+        btn29.className = 'p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]/40';
+        btn29.querySelector('.split-sub').className = 'split-sub text-[11px] mt-0.5 tabular-nums text-[#52525B]';
+      } else {
+        btn29.className = 'p-3.5 rounded-xl text-left border-2 transition bg-[#13294B] text-white border-[#13294B] shadow-sm';
+        btn29.querySelector('.split-sub').className = 'split-sub text-[11px] mt-0.5 tabular-nums text-[#DCE8F7]';
+        btn32.className = 'p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]/40';
+        btn32.querySelector('.split-sub').className = 'split-sub text-[11px] mt-0.5 tabular-nums text-[#52525B]';
+      }
+      renderBudget();
+    };
+
+    window.setEstimateTier = function (tier) {
+      state.estimateTier = tier;
+      const lowBtn = document.getElementById('tier-btn-low');
+      const highBtn = document.getElementById('tier-btn-high');
+
+      if (tier === 'low') {
+        lowBtn.className = 'p-3.5 rounded-xl text-left border-2 transition bg-[#DCE8F7] text-[#13294B] border-[#13294B]';
+        highBtn.className = 'p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#D97706]/40';
+      } else {
+        highBtn.className = 'p-3.5 rounded-xl text-left border-2 transition bg-[#FEF3C7] text-[#92400E] border-[#D97706]';
+        lowBtn.className = 'p-3.5 rounded-xl text-left border-2 transition bg-white text-[#18181B] border-[#E5E7EB] hover:border-[#13294B]/40';
+      }
+      renderBudget();
+    };
+
+    function renderBudget() {
+      const is32 = state.splitMode === '32';
+      const isLow = state.estimateTier === 'low';
+      const divisor = is32 ? 32 : 29;
+      const activeTotal = isLow ? 33700 : 42500;
+      const perPerson = is32 ? (isLow ? 1055 : 1330) : isLow ? 1165 : 1465;
+      const optionalAdd = getOptionalTotal();
+
+      document.getElementById('budget-split-label').textContent = is32
+        ? 'Per Person (32-Way Equal Split)'
+        : 'Per Student (Covering 3 Teachers)';
+      document.getElementById('budget-tier-label').textContent = isLow
+        ? 'Optimistic Tier'
+        : 'Safe / High Tier';
+
+      animateRupeeElement(document.getElementById('budget-per-person-display'), perPerson);
+      animateRupeeElement(document.getElementById('budget-grand-total-display'), activeTotal);
+      animateRupeeElement(document.getElementById('budget-optional-addon'), optionalAdd, '+₹');
+      animateRupeeElement(document.getElementById('budget-all-in-display'), perPerson + optionalAdd);
+
+      // Stacked Bar Chart
+      document.getElementById('allocation-title').textContent = `Budget Allocation Share (${
+        isLow ? '₹33,700 Low' : '₹42,500 Safe'
+      })`;
+
+      const nonZero = BUDGET_ITEMS.filter((i) => i.low > 0);
+      document.getElementById('allocation-bar').innerHTML = nonZero
+        .map((item) => {
+          const val = isLow ? item.low : item.high;
+          const pct = ((val / activeTotal) * 100).toFixed(2);
+          return `<div style="width: ${pct}%; background-color: ${item.color};" title="${item.label}: ${Number(
+            pct
+          ).toFixed(1)}%" class="h-full transition-all duration-500"></div>`;
+        })
+        .join('');
+
+      document.getElementById('allocation-legend').innerHTML = nonZero
+        .map((item) => {
+          const val = isLow ? item.low : item.high;
+          const pct = ((val / activeTotal) * 100).toFixed(1);
+          return `
+            <div class="flex items-center gap-2 text-xs">
+              <span class="w-3 h-3 rounded-sm shrink-0" style="background-color: ${item.color};"></span>
+              <span class="font-medium text-[#18181B]">${item.label.split(' ')[0]}:</span>
+              <span class="font-bold text-[#52525B] tabular-nums">${pct}%</span>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Line-Item Table
+      document.getElementById('budget-col-header').textContent = is32
+        ? 'Per Person (÷32)'
+        : 'Per Student (÷29)';
+      document.getElementById('budget-table-footer-per').textContent = is32
+        ? '₹1,055 – ₹1,330 / person'
+        : '₹1,165 – ₹1,465 / student';
+
+      document.getElementById('budget-table-body').innerHTML = BUDGET_ITEMS.map((item) => {
+        const lowPer = Math.round(item.low / divisor);
+        const highPer = Math.round(item.high / divisor);
+        return `
+          <tr class="hover:bg-[#F8F7F4]/60 transition">
+            <td class="py-4 px-5">
+              <div class="font-semibold text-[#18181B]">${item.label}</div>
+              <div class="text-xs text-[#52525B] mt-0.5">${item.sub}</div>
+            </td>
+            <td class="py-4 px-5 text-right font-semibold text-[#18181B] tabular-nums whitespace-nowrap">
+              ${
+                item.low === 0
+                  ? '₹0'
+                  : `₹${item.low.toLocaleString('en-IN')} – ₹${item.high.toLocaleString('en-IN')}`
+              }
+            </td>
+            <td class="py-4 px-5 text-right font-medium text-[#13294B] tabular-nums whitespace-nowrap">
+              ${
+                item.low === 0
+                  ? '₹0 (100% Saved)'
+                  : `₹${lowPer.toLocaleString('en-IN')} – ₹${highPer.toLocaleString('en-IN')}`
+              }
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. BUS OPERATORS RENDERING
+    // -------------------------------------------------------------------------
+    function renderBusOperators() {
+      document.getElementById('bus-operators-grid').innerHTML = BUS_OPERATORS.map(
+        (op) => `
+          <div class="reveal bg-white rounded-2xl border border-[#E5E7EB] p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="w-9 h-9 rounded-lg bg-[#DCE8F7]/80 text-[#13294B] flex items-center justify-center shrink-0">
+                  <i data-lucide="bus" class="w-5 h-5"></i>
+                </div>
+                ${
+                  op.established
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F8F7F4] border border-[#E5E7EB] text-[#52525B]">${op.established}</span>`
+                    : ''
+                }
+              </div>
+              <h3 class="font-serif text-lg font-bold text-[#18181B] leading-snug mb-2">${op.name}</h3>
+              <div class="space-y-1 text-xs text-[#52525B] mb-4">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#13294B] shrink-0"></i>
+                  <span>${op.location}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-[#13294B] shrink-0"></i>
+                  <span>${op.hours}</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-[#E5E7EB] text-xs text-[#18181B] leading-relaxed">
+              <span class="font-bold text-[#13294B]">Why Quote: </span>${op.whyQuote}
+            </div>
+          </div>
+        `
+      ).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. LOGISTICS TABS & PACKING CHECKLIST
+    // -------------------------------------------------------------------------
+    window.setLogisticsTab = function (tab) {
+      ['food', 'roles', 'rules'].forEach((t) => {
+        document.getElementById(`ltab-panel-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.ltab-btn').forEach((btn) => {
+        const active = btn.dataset.ltab === tab;
+        btn.className = active
+          ? 'ltab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition bg-[#13294B] text-white shadow-sm'
+          : 'ltab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition text-[#52525B] hover:text-[#18181B]';
+      });
+    };
+
+    window.togglePacking = function (id) {
+      if (state.checkedPacking.includes(id)) {
+        state.checkedPacking = state.checkedPacking.filter((x) => x !== id);
+      } else {
+        state.checkedPacking.push(id);
+      }
+      renderPackingChecklist();
+    };
+
+    function renderPackingChecklist() {
+      const done = state.checkedPacking.length;
+      const total = PACKING_CHECKLIST.length;
+      document.getElementById('packing-badge').textContent = `${done} / ${total} Ready`;
+      document.getElementById('packing-progress-bar').style.width = `${(done / total) * 100}%`;
+
+      document.getElementById('packing-checklist-container').innerHTML = PACKING_CHECKLIST.map(
+        (item) => {
+          const checked = state.checkedPacking.includes(item.id);
+          return `
+            <button
+              type="button"
+              onclick="togglePacking('${item.id}')"
+              class="w-full text-left p-3 rounded-xl border flex items-center gap-3 transition ${
+                checked
+                  ? 'bg-[#DCE8F7]/45 border-[#13294B]/30 text-[#13294B]'
+                  : 'bg-[#F8F7F4] border-[#E5E7EB] text-[#18181B] hover:border-[#13294B]/40'
+              }"
+            >
+              <i data-lucide="${checked ? 'check-circle-2' : 'circle'}" class="w-5 h-5 ${
+            checked ? 'text-[#13294B]' : 'text-[#A1A1AA]'
+          } shrink-0"></i>
+              <span class="text-xs sm:text-sm flex-1 ${
+                checked ? 'line-through opacity-75' : 'font-medium'
+              }">${item.label}</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-[#52525B] bg-white px-2 py-0.5 rounded border border-[#E5E7EB] shrink-0">
+                ${item.category}
+              </span>
+            </button>
+          `;
+        }
+      ).join('');
+
+      lucide.createIcons();
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. COPY WHATSAPP SUMMARY (IFRAME-SAFE FALLBACK)
+    // -------------------------------------------------------------------------
+    window.copyWhatsAppSummary = function () {
+      const summaryText = `*DARUL HUDA ISLAMIC UNIVERSITY, CHEMMAD — VAGAMON 1-DAY CLASS TOUR*
+----------------------------------------
+👥 *Group:* 32 Travelers (29 Students + 3 Teachers)
+🚌 *Format:* 1-Day Zero-Hotel, Non-Stop Overnight Run (~550 km round trip)
+
+🗓️ *Key Timings:*
+• Night 0: Assemble 10:30 PM at DHU Chemmad | Strict Departure 10:45 PM
+• Day 1: 5:15 AM Fajr & 20-min driver rest → 6:15 AM Sunrise → 5:15 PM STRICT Ghat Descent
+• Day 2: 12:45 AM – 1:30 AM Safe Arrival at DHU Chemmad
+
+📍 *8 Core Nearby Spots (Zero Backtracking):*
+1. Karikadu View Point (Free)
+2. Thangalpara (Free)
+3. Kurishumala, Church & Ashram (Free)
+4. Vagamon Meadows / Mottakunnu (₹25)
+5. Vagamon Meadows Lake (₹10)
+6. Pine Forest, Pine Valley & Lower Pine (₹10–₹30)
+7. Vagamon Adventure Park Entry (₹25–₹30)
+8. Vagamon View Point (Free)
+
+💰 *Budget Estimate (No Hotel):*
+• Grand Total (32 pax): ₹33,700 – ₹42,500
+• 32-Way Equal Split: ₹1,055 – ₹1,330 / person
+• 29 Students Covering 3 Teachers: ₹1,165 – ₹1,465 / student
+*(Optional rides like Glass Bridge ₹250, Zipline ₹250–₹450 & Boating ₹50 are pay-your-own)*
+
+🎒 *Day-Ready Packing List:*
+• Board in walking clothes + grip-friendly sports shoes (no smooth slippers)
+• Light jacket/hoodie, wet wipes, toothbrush/paste, face wash, small towel
+• Reusable water bottle, DHU ID card, small cash notes (₹50/₹100)`;
+
+      const textarea = document.createElement('textarea');
+      textarea.value = summaryText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('WhatsApp tour summary copied to clipboard!');
+      } catch {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(summaryText)
+            .then(() => showToast('WhatsApp tour summary copied to clipboard!'))
+            .catch(() => showToast('Unable to copy automatically.'));
+        }
+      }
+      document.body.removeChild(textarea);
+    };
+
+    // -------------------------------------------------------------------------
+    // 13. SCROLL HANDLERS (PROGRESS BAR, PARALLAX, TIMELINE LINE, REVEAL)
+    // -------------------------------------------------------------------------
+    function handleScrollEffects() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('scroll-progress-bar').style.width = `${pct}%`;
+
+      // Subtle Hero Parallax
+      const hero = document.getElementById('hero');
+      const heroBg = document.getElementById('hero-parallax-bg');
+      if (hero && heroBg && scrollTop < hero.offsetHeight * 1.2) {
+        const progress = Math.min(1, scrollTop / hero.offsetHeight);
+        heroBg.style.transform = `translateY(${progress * 18}%) scale(${1 + progress * 0.08})`;
+      }
+
+      // Vertical Timeline Progress Line
+      const tlContainer = document.getElementById('timeline-container');
+      const tlLine = document.getElementById('timeline-progress-line');
+      if (tlContainer && tlLine) {
+        const rect = tlContainer.getBoundingClientRect();
+        const triggerPoint = window.innerHeight * 0.72;
+        const filled = Math.min(1, Math.max(0, (triggerPoint - rect.top) / rect.height));
+        tlLine.style.height = `${filled * 100}%`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. INITIALIZATION & KEYBOARD SHORTCUTS
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDestinations();
+      renderTimeline();
+      renderOptionalActivities();
+      renderBudget();
+      renderBusOperators();
+      renderPackingChecklist();
+      lucide.createIcons();
+
+      // Scroll-Triggered Reveal Observer
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      // Active Section Observer
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              state.activeSection = entry.target.id;
+              updateActiveNavHighlight();
+            }
+          });
+        },
+        { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 }
+      );
+      NAV_SECTIONS.forEach((sec) => {
+        const el = document.getElementById(sec.id);
+        if (el) sectionObserver.observe(el);
+      });
+
+      window.addEventListener('scroll', handleScrollEffects, { passive: true });
+      handleScrollEffects();
+
+      // Keyboard Controls (Lightbox + Projector Mode)
+      window.addEventListener('keydown', (e) => {
+        if (state.lightbox.isOpen) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') stepLightbox(-1);
+          if (e.key === 'ArrowRight') stepLightbox(1);
+          return;
+        }
+        if (state.projectorMode) {
+          if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName)) return;
+          if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            e.preventDefault();
+            jumpSlide(1);
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            jumpSlide(-1);
+          }
+        }
+      });
+
+      // Async Live Wikimedia Commons Photography Hydration
+      hydrateWikimediaPhotos();
+    });
+  </script>
+</body>
+</html>
